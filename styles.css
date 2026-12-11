@@ -63,6 +63,19 @@ main{padding:0 var(--pad)}
 .hero-meta span{background:rgba(0,0,0,.35); border:1px solid #333a31; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:700; color:#dfe6dc}
 .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
 .hero-actions .btn{flex:1 1 auto; min-width:150px}
+.hero-ela{background:
+  radial-gradient(120% 140% at 100% 0%, rgba(211,255,62,.3), transparent 58%),
+  linear-gradient(160deg,#1d2519,#0f130e 62%)}
+.hero-ela::after{display:none}
+.hero-avatar{width:78px; height:78px; border-radius:50%; padding:3px; margin-bottom:14px;
+  background:linear-gradient(150deg,var(--accent),#6fae00); box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.hero-avatar img{width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 12%; display:block; border:2px solid #101310}
+
+/* modo */
+.modo{display:inline-flex; gap:4px; margin:14px 0 0; padding:4px; background:#141813; border:1px solid #2b322a; border-radius:999px}
+.modo-btn{border:0; background:transparent; color:var(--muted); font-weight:800; font-size:13px; padding:9px 16px; border-radius:999px; cursor:pointer}
+.modo-btn.on{background:var(--accent); color:#0a0b0a}
+.modo-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
 /* sections */
 .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:26px 0 12px}

@@ -10,6 +10,7 @@
   const GNOME = new Map(GRUPOS);
   const LS_HIST = "tfc_hist_v1";
   const LS_PART = "tfc_part_v1";
+  const LS_MODO = "tfc_modo_v1";
 
   const MUSC = {
     abdominals: "abdômen", biceps: "bíceps", calves: "panturrilha", chest: "peito",
@@ -79,12 +80,15 @@
   const exReps = it => (it.reps && typeof it.reps === "object" ? `${it.reps.sec}s` : `${it.reps} rep`);
 
   // ---------- home ----------
+  let modo = localStorage.getItem(LS_MODO) === "mulher" ? "mulher" : "todos";
+  const porModo = () => TREINOS.filter(t => (modo === "mulher" ? t.publico === "mulher" : t.publico !== "mulher"));
+
   function suggest(hist) {
-    const ciclo = ["corpo-a", "corpo-b", "superior", "inferior"];
+    const lista = porModo();
+    if (!lista.length) return TREINOS[0];
     const last = hist.length ? hist[hist.length - 1].id : null;
-    const i = ciclo.indexOf(last);
-    const id = i >= 0 ? ciclo[(i + 1) % ciclo.length] : "corpo-a";
-    return TREINOS.find(t => t.id === id) || TREINOS[0];
+    const i = lista.findIndex(t => t.id === last);
+    return i >= 0 ? lista[(i + 1) % lista.length] : lista[0];
   }
 
   function renderHome() {
@@ -94,11 +98,14 @@
     $("#streakPill").textContent = `🔥 ${st}`;
     $("#totalEx").textContent = `${EX.length} exercícios`;
     const w = suggest(hist);
+    const lista = porModo();
     const hero = $("#hero");
     hero.style.setProperty("--hero-img", `url('${img(byId.get(w.itens[0].id), 1)}')`);
+    hero.classList.toggle("hero-ela", modo === "mulher");
     hero.innerHTML = `
       <div class="hero-inner">
-        <span class="kicker">${part ? "Em andamento" : "Treino de hoje"}</span>
+        ${modo === "mulher" ? `<div class="hero-avatar"><img src="img/avatar-ela.jpg" alt=""></div>` : ""}
+        <span class="kicker">${part ? "Em andamento" : modo === "mulher" ? "Para elas" : "Treino de hoje"}</span>
         <h1>${part ? "Continue de onde parou" : `Hoje é dia de <b>${esc(w.nome)}</b>`}</h1>
         <p>${part ? `Você parou em <b>${esc(byId.get(TREINOS.find(t => t.id === part.wid)?.itens[part.idx]?.id)?.nome || "um exercício")}</b>.` : esc(w.desc)}</p>
         <div class="hero-meta">
@@ -116,7 +123,13 @@
       </div>`;
 
     const list = $("#listaTreinos");
-    list.innerHTML = TREINOS.map(t => `
+    $("#tituloTreinos").textContent = modo === "mulher" ? "Treinos para elas" : "Treinos prontos";
+    $$("#modo .modo-btn").forEach(b => {
+      const on = b.dataset.modo === modo;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    list.innerHTML = lista.map(t => `
       <article class="wcard card" data-open="${t.id}">
         <div class="wcard-top">
           <div>
@@ -166,7 +179,7 @@
     const list = filtered();
     $("#listaEx").innerHTML = list.map(e => `
       <article class="excard" data-ex="${e.id}">
-        <div class="thumb pose"><img src="${img(e, 0)}" alt="" loading="lazy"><img src="${img(e, 1)}" alt="" loading="lazy"></div>
+        <div class="thumb pose"><img src="${img(e, 0)}" alt=""><img src="${img(e, 1)}" alt=""></div>
         <div class="body">
           <b>${esc(e.nome)}</b>
           <small>${esc(GNOME.get(e.grupo))} · ${esc(e.equip)}</small>
@@ -529,6 +542,15 @@
   // ---------- events ----------
   const state = { tab: "treinos", filtro: "todos", busca: "" };
 
+  function setModo(m) {
+    const novo = m === "mulher" ? "mulher" : "todos";
+    if (novo === modo) return;
+    modo = novo;
+    localStorage.setItem(LS_MODO, modo);
+    renderHome();
+    toast(modo === "mulher" ? "Treinos para elas" : "Treinos para todos");
+  }
+
   function setTab(t) {
     state.tab = t;
     $$(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
@@ -539,9 +561,10 @@
   }
 
   document.addEventListener("click", ev => {
-    const t = ev.target.closest("[data-tab],[data-start],[data-open],[data-ex],[data-grupo],[data-filtro],[data-continue],[data-solo],[data-close-sheet],[data-close],[data-set]");
+    const t = ev.target.closest("[data-tab],[data-start],[data-open],[data-ex],[data-grupo],[data-filtro],[data-continue],[data-solo],[data-close-sheet],[data-close],[data-set],[data-modo]");
     if (!t) return;
 
+    if (t.dataset.modo) return setModo(t.dataset.modo);
     if (t.dataset.tab) return setTab(t.dataset.tab);
     if (t.dataset.grupo) {
       state.filtro = t.dataset.grupo; state.busca = ""; $("#busca").value = "";

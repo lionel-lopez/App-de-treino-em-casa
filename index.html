@@ -26,8 +26,13 @@
     <section class="view" data-view="treinos">
       <div class="hero" id="hero"></div>
 
+      <div class="modo" id="modo" role="group" aria-label="Escolher os treinos">
+        <button class="modo-btn on" data-modo="todos" aria-pressed="true">Para todos</button>
+        <button class="modo-btn" data-modo="mulher" aria-pressed="false">Para elas</button>
+      </div>
+
       <div class="sec-head">
-        <h2>Treinos prontos</h2>
+        <h2 id="tituloTreinos">Treinos prontos</h2>
         <span class="muted small">1 par de halteres</span>
       </div>
       <div class="grid-cards" id="listaTreinos"></div>

@@ -1,5 +1,5 @@
-const CACHE = "treino-casa-v1";
-const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./data/data.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "treino-casa-v2";
+const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./data/data.js", "./manifest.webmanifest", "./icon.svg", "./img/avatar-ela.jpg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

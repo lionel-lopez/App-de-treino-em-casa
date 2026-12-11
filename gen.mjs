@@ -182,6 +182,42 @@ const TREINOS = [
       T("Worlds_Greatest_Stretch", 2, { sec: 30 })],
     descanso: 10,
   },
+  {
+    id: "ela-pernas", nome: "Pernas e glúteos", foco: "Glúteos, posterior e quadríceps", nivel: "Iniciante",
+    desc: "Agachar, empurrar o quadril e subir com controle. O foco é glúteo e perna, com carga que dá para sustentar.",
+    publico: "mulher",
+    itens: [T("Dumbbell_Squat", 4, 12), T("Stiff-Legged_Dumbbell_Deadlift", 4, 10), T("Plie_Dumbbell_Squat", 3, 12),
+      T("Dumbbell_Lunges", 3, 10), T("Butt_Lift_Bridge", 3, 15), T("Single_Leg_Glute_Bridge", 3, 12),
+      T("Standing_Dumbbell_Calf_Raise", 3, 20), T("Seated_Glute", 2, { sec: 30 })],
+    descanso: 50,
+  },
+  {
+    id: "ela-corpo", nome: "Corpo inteiro", foco: "Todos os grupos", nivel: "Iniciante",
+    desc: "Uma volta completa pelo corpo, sem pressa, para criar constância na semana.",
+    publico: "mulher",
+    itens: [T("Dumbbell_Squat", 3, 12), T("Pushups", 3, 8), T("One-Arm_Dumbbell_Row", 3, 10),
+      T("Dumbbell_Shoulder_Press", 3, 10), T("Hammer_Curls", 2, 12), T("Bench_Dips", 2, 10),
+      T("Plank", 3, { sec: 30 }), T("Star_Jump", 2, { sec: 40 })],
+    descanso: 55,
+  },
+  {
+    id: "ela-superior", nome: "Superior e postura", foco: "Costas, ombros e braços", nivel: "Iniciante",
+    desc: "Costas fortes e ombros alinhados, com carga leve e movimento controlado.",
+    publico: "mulher",
+    itens: [T("Dumbbell_Incline_Row", 3, 12), T("Reverse_Flyes", 3, 15), T("Side_Lateral_Raise", 3, 12),
+      T("Dumbbell_Floor_Press", 3, 10), T("Hammer_Curls", 3, 12), T("Tricep_Dumbbell_Kickback", 3, 15),
+      T("Dumbbell_Shrug", 2, 15), T("Cat_Stretch", 2, { sec: 30 })],
+    descanso: 45,
+  },
+  {
+    id: "ela-core", nome: "Core e cintura", foco: "Abdômen, lombar e oblíquos", nivel: "Iniciante",
+    desc: "Circuito curto para o centro do corpo. Bom para fechar o treino ou fazer nos dias leves.",
+    publico: "mulher",
+    itens: [T("Plank", 3, { sec: 40 }), T("Side_Bridge", 3, { sec: 30 }), T("Dead_Bug", 3, 10),
+      T("Butt_Lift_Bridge", 3, 15), T("Russian_Twist", 3, 20), T("Flat_Bench_Lying_Leg_Raise", 3, 12),
+      T("Hug_Knees_To_Chest", 2, { sec: 30 })],
+    descanso: 30,
+  },
 ];
 
 const hedge = (s) => JSON.stringify(s);
