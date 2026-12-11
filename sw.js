@@ -1,4 +1,4 @@
-const CACHE = "treino-casa-v3";
+const CACHE = "treino-casa-v4";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./data/data.js", "./manifest.webmanifest", "./icon.svg", "./img/avatar-ela.jpg"];
 
 self.addEventListener("install", e => {
