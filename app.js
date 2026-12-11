@@ -11,6 +11,7 @@
   const LS_HIST = "tfc_hist_v1";
   const LS_PART = "tfc_part_v1";
   const LS_MODO = "tfc_modo_v1";
+  let modo = localStorage.getItem(LS_MODO) === "mulher" ? "mulher" : "todos";
 
   const MUSC = {
     abdominals: "abdômen", biceps: "bíceps", calves: "panturrilha", chest: "peito",
@@ -22,7 +23,8 @@
   const musc = m => MUSC[m] || m;
 
   // ---------- util ----------
-  const img = (e, i) => `img/${e.id}/${i}.jpg`;
+  const ELA_IMG = new Set(window.ELA_IMG || []);
+  const img = (e, i) => (modo === "mulher" && ELA_IMG.has(e.id)) ? `img/ela/${e.id}/${i}.jpg` : `img/${e.id}/${i}.jpg`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
   const mmss = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
@@ -80,7 +82,6 @@
   const exReps = it => (it.reps && typeof it.reps === "object" ? `${it.reps.sec}s` : `${it.reps} rep`);
 
   // ---------- home ----------
-  let modo = localStorage.getItem(LS_MODO) === "mulher" ? "mulher" : "todos";
   const porModo = () => TREINOS.filter(t => (modo === "mulher" ? t.publico === "mulher" : t.publico !== "mulher"));
 
   function suggest(hist) {
@@ -147,7 +148,8 @@
       </article>`).join("");
 
     $("#grupos").innerHTML = GRUPOS.map(([g, nome]) => {
-      const first = EX.find(e => e.grupo === g);
+      const first = (modo === "mulher" && EX.find(e => e.grupo === g && ELA_IMG.has(e.id)))
+        || EX.find(e => e.grupo === g);
       const n = EX.filter(e => e.grupo === g).length;
       return `<button class="gcard" data-grupo="${g}">
         <img src="${img(first, 1)}" alt="" loading="lazy">

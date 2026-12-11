@@ -221,7 +221,11 @@ const TREINOS = [
 ];
 
 const hedge = (s) => JSON.stringify(s);
-const js = `window.GRUPOS=${JSON.stringify(GRUPOS)};\nwindow.EXER=${JSON.stringify(EX)};\nwindow.TREINOS=${JSON.stringify(TREINOS)};\n`;
+const elaDir = path.join(dir, "img", "ela");
+const ELA_IMG = fs.existsSync(elaDir)
+  ? fs.readdirSync(elaDir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(elaDir, d.name, "0.jpg"))).map(d => d.name)
+  : [];
+const js = `window.GRUPOS=${JSON.stringify(GRUPOS)};\nwindow.EXER=${JSON.stringify(EX)};\nwindow.TREINOS=${JSON.stringify(TREINOS)};\nwindow.ELA_IMG=${JSON.stringify(ELA_IMG)};\n`;
 fs.mkdirSync(path.join(dir, "data"), { recursive: true });
 fs.writeFileSync(path.join(dir, "data", "data.js"), js);
 console.log("data.js:", EX.length, "exercicios,", TREINOS.length, "treinos,", (js.length / 1024).toFixed(0), "KB");
